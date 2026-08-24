@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
+import Home from "../components/Home.svelte";
+import Navbar from "../components/Navbar.svelte";
 
 ---
 
@@ -12,15 +13,11 @@ import Layout from "../layouts/Layout.astro";
 			<link rel="icon" href="/favicon.ico" />
 			<meta name="viewport" content="width=device-width" />
 			<meta name="generator" content={Astro.generator} />
-			<title>Astro</title>
+			<title>Jeremiah Soe</title>
 		</head>
 		<body>
-			<h1>Astro</h1>
+			<Navbar />
+			<Home client:load />
 		</body>
 	</html>
-	<style>
-		h1 {
-			font-family: var(--font-roboto);
-		}
-	</style>
 </Layout>
