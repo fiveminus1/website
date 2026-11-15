@@ -1,17 +1,18 @@
+<script>
+    import Hero from "./Hero.svelte";
+
+</script>
 <main>
-    <h1>Hello, I'm <span class="name">Jeremiah Soe</span>.</h1>
+  <div class="hero-pane">
+    <Hero />
+  </div>
 </main>
 
 <style>
-    main {
+    .hero-pane {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        h1{
-            font-weight: 300;
-        }
-        .name {
-            font-weight: 800;   
-        }
+        width: min(960px, calc(100% - 32px));
+        min-height: 280px;
+        margin: 32px auto;
     }
 </style>

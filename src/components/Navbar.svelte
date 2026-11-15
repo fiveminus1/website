@@ -10,7 +10,9 @@
     </div>
 </nav>
 
-<style>
+<style lang="scss">
+    @use "../styles/glass" as *;
+
     .navbar {
         display: flex;
         justify-content: center;
@@ -19,14 +21,8 @@
         position: relative;
         overflow: hidden;
 
-        background:
-            radial-gradient(ellipse 55% 130% at 50% 120%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 70%),
-            linear-gradient(to bottom, #f0f0f0 0%, #d6d6d6 48%, #b4b4b4 52%, #c6c6c6 100%);
-        border-bottom: 1px solid #666;
-        box-shadow:
-            inset 0 1px 0 #fff,
-            inset 0 -1px 0 rgba(255, 255, 255, .6),
-            0 1px 3px rgba(0, 0, 0, .25);
+        @include glass-panel;
+        border-width: 0 0 1px; // bottom edge only
     }
 
     .nav-items {

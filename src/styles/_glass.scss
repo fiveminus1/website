@@ -1,0 +1,60 @@
+$panel-top:    #f6f6f6;
+$panel-upper:  #e2e2e2;
+$panel-lower:  #c8c8c8;
+$panel-bottom: #d6d6d6;
+$panel-border: #888;
+$panel-split-start: 35%;
+$panel-split-end:   65%;
+
+$button-top:          #e6e6e6;
+$button-mid:          #c2c2c2;
+$button-bottom:       #9a9a9a;
+$button-hover-top:    #f0f0f0;
+$button-hover-mid:    #cfcfcf;
+$button-hover-bottom: #a8a8a8;
+$button-border:       #888;
+
+@mixin glass-text {
+    color: #333;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+@mixin glass-panel {
+    background:
+        radial-gradient(ellipse 55% 130% at 50% 120%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%),
+        linear-gradient(to bottom, $panel-top 0%, $panel-upper $panel-split-start, $panel-lower $panel-split-end, $panel-bottom 100%);
+    border: 1px solid $panel-border;
+    box-shadow:
+        inset 0 1px 0 #fff,
+        inset 0 -1px 0 rgba(255, 255, 255, .5),
+        0 2px 6px rgba(0, 0, 0, .25);
+}
+
+@mixin glass-button {
+    background: linear-gradient(to bottom, $button-top 0%, $button-mid 45%, $button-bottom 100%);
+    border: 1px solid $button-border;
+    box-shadow:
+        inset 0 1px 0 #fff,
+        0 2px 4px rgba(0, 0, 0, .35);
+}
+
+@mixin glass-button-hover {
+    background: linear-gradient(to bottom, $button-hover-top 0%, $button-hover-mid 45%, $button-hover-bottom 100%);
+}
+
+@mixin glass-sheen {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 55%;
+        border-radius: inherit;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0));
+        pointer-events: none;
+    }
+}
