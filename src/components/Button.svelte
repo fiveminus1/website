@@ -26,6 +26,11 @@
         height: 34px;
         padding: 0 18px;
         box-sizing: border-box;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 1 auto;
+        white-space: nowrap;
+        text-overflow: ellipsis;
 
         color: #333;
         font-weight: 600;
