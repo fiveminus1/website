@@ -12,7 +12,6 @@
     .hero-pane {
         display: flex;
         width: min(960px, calc(100% - 32px));
-        min-height: 280px;
         margin: 32px auto;
     }
 </style>

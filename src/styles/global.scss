@@ -1,4 +1,15 @@
+@use "../styles/colors" as *;
+
 body {
     margin: 0;
     font-family: "Libre Franklin", sans-serif;
+}
+
+a {
+  color: $navy-blue;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
