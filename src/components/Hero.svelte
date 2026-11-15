@@ -29,17 +29,8 @@
             font-weight: 300;
             margin-block: 0;
         }
-        p {
-            margin-block: 0;
-        }
-        h1 + p {
-            margin-block-start: 1em;
-        }
-        p + p {
-            margin-block-start: .6em;
-        }
         .name {
             font-weight: 800;
-    }
+        }
     }
 </style>
