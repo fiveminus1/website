@@ -4,22 +4,23 @@
     import user from "famfamfam-silk/dist/png/user.png";
     import email from "famfamfam-silk/dist/png/email.png";
 
-    let current = $state("#home");
+    // fixme: gross 
+    let { path = "/" }: { path?: string } = $props();
 
-    function syncFromHash() {
-        current = window.location.hash || "#home";
-    }
+    const items = [
+        { href: "/", label: "Home", icon: house.src },
+        { href: "/#about", label: "About", icon: user.src },
+        { href: "/contact", label: "Contact", icon: email.src },
+    ];
 
-    $effect(syncFromHash);
+    const current = $derived(path.replace(/\/$/, "") || "/");
 </script>
-
-<svelte:window onhashchange={syncFromHash} />
 
 <nav class="navbar">
     <div class="nav-items">
-        <Tab href="#home" icon={house.src} active={current === "#home"}>Home</Tab>
-        <Tab href="#about" icon={user.src} active={current === "#about"}>About</Tab>
-        <Tab href="#contact" icon={email.src} active={current === "#contact"}>Contact</Tab>
+        {#each items as { href, label, icon } (href)}
+            <Tab {href} {icon} active={href === current}>{label}</Tab>
+        {/each}
     </div>
 </nav>
 

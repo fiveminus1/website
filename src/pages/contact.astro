@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/Contact.svelte";
+---
+
+<Layout title="Contact | Jeremiah Soe">
+	<main>
+		<Contact client:load />
+	</main>
+</Layout>
+
+<style>
+	main {
+		display: flex;
+		width: min(960px, calc(100% - 32px));
+		min-height: 280px;
+		margin: 32px auto;
+	}
+</style>
