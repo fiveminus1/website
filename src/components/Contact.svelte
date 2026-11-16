@@ -1,4 +1,33 @@
+<script lang="ts">
+  import email from "famfamfam-silk/dist/png/email.png";
+</script>
+
 <div class="contact">
+  <h1>Contact me</h1>
+
+  <p>I'm always open to connecting! Feel free to reach out at any of my accounts below!</p>
+
+  <div class="contact-method">
+    <img class="pixel" src={email.src} alt="" width="48" height="48" />
+    <div class="text">
+      <h3>Personal Email</h3>
+      <a href="mailto:jeremiahjsoe@gmail.com">jeremiahjsoe@gmail.com</a>
+    </div>
+  </div>
+  <div class="contact-method">
+    <img src="/github.svg" alt="" width="48" height="48" />
+    <div class="text">
+      <h3>GitHub</h3>
+      <a href="https://github.com/fiveminus1">github.com/fiveminus1</a>
+    </div>
+  </div>
+  <div class="contact-method">
+    <img src="/linkedin.svg" alt="" width="48" height="48" />
+    <div class="text">
+      <h3>LinkedIn</h3>
+      <a href="https://www.linkedin.com/in/jeremiah-soe/">/in/jeremiah-soe</a>
+    </div>
+  </div>
 
 </div>
 
@@ -16,8 +45,30 @@
         @include glass-panel;
 
         h1{
-            font-weight: 300;
-            margin-block: 0;
+            margin-top: 0;
+            margin-bottom: 0;
+
+            & + p {
+                margin-top: 0.25em;
+            }
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            img {
+                flex-shrink: 0;
+            }
+            .pixel {
+                image-rendering: pixelated;
+            }
+            & + .contact-method {
+                margin-top: 32px;
+            }
+            h3 {
+                margin-block: 0;
+            }
         }
         .name {
             font-weight: 800;
