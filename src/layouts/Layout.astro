@@ -18,7 +18,7 @@ const { title = "Jeremiah Soe" } = Astro.props;
         <title>{title}</title>
     </head>
     <body>
-        <Navbar />
+        <Navbar client:load />
         <slot />
         <Footer />
     </body>

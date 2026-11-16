@@ -5,16 +5,23 @@
         href?: string;
         class?: string;
         width?: string;
+        icon?: string;
+        active?: boolean;
         children: Snippet;
     }
 
-    let { href, class: className = "", width = "150px", children }: Props = $props();
+    let { href, class: className = "", width = "150px", icon, active = false, children }: Props = $props();
 </script>
 
+{#snippet content()}
+    {#if icon}<img class="icon" src={icon} alt="" width="16" height="16" />{/if}
+    {@render children()}
+{/snippet}
+
 {#if href}
-    <a {href} class="button {className}" style:width>{@render children()}</a>
+    <a {href} class="button {className}" class:active aria-current={active ? "page" : undefined} style:width>{@render content()}</a>
 {:else}
-    <button type="button" class="button {className}" style:width>{@render children()}</button>
+    <button type="button" class="button {className}" class:active aria-pressed={active} style:width>{@render content()}</button>
 {/if}
 
 <style lang="scss">
@@ -28,6 +35,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        gap: 6px;
         height: 34px;
         padding: 0 18px;
         box-sizing: border-box;
@@ -44,8 +52,21 @@
         border-bottom: var(--button-border-bottom, 1px solid #888);
         border-radius: var(--button-radius, 999px);
 
+        transform-origin: var(--button-origin, center);
+        transition: transform .15s ease;
+
         &:hover {
             @include glass-button-hover;
+            transform: scale(1.05);
+            z-index: 1;
+        }
+
+        &.active {
+            @include glass-button-active;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none; 
         }
     }
 </style>

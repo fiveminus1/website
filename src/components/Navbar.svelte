@@ -1,12 +1,25 @@
 <script lang="ts">
     import Tab from "./Tab.svelte";
+    import house from "famfamfam-silk/dist/png/house.png";
+    import user from "famfamfam-silk/dist/png/user.png";
+    import email from "famfamfam-silk/dist/png/email.png";
+
+    let current = $state("#home");
+
+    function syncFromHash() {
+        current = window.location.hash || "#home";
+    }
+
+    $effect(syncFromHash);
 </script>
+
+<svelte:window onhashchange={syncFromHash} />
 
 <nav class="navbar">
     <div class="nav-items">
-        <Tab href="#home">Home</Tab>
-        <Tab href="#about">About</Tab>
-        <Tab href="#contact">Contact</Tab>
+        <Tab href="#home" icon={house.src} active={current === "#home"}>Home</Tab>
+        <Tab href="#about" icon={user.src} active={current === "#about"}>About</Tab>
+        <Tab href="#contact" icon={email.src} active={current === "#contact"}>Contact</Tab>
     </div>
 </nav>
 
@@ -22,7 +35,7 @@
         overflow: hidden;
 
         @include glass-panel;
-        border-width: 0 0 1px; // bottom edge only
+        border-width: 0 0 1px; 
     }
 
     .nav-items {

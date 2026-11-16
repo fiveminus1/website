@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "colors" as *;
+
 $panel-top:    #f6f6f6;
 $panel-upper:  #e2e2e2;
 $panel-lower:  #c8c8c8;
@@ -40,6 +43,13 @@ $button-border:       #888;
 
 @mixin glass-button-hover {
     background: linear-gradient(to bottom, $button-hover-top 0%, $button-hover-mid 45%, $button-hover-bottom 100%);
+}
+@mixin glass-button-active {
+    background: linear-gradient(to bottom,
+        color.mix($primary, $button-top, 12%) 0%,
+        color.mix($primary, $button-mid, 22%) 45%,
+        color.mix($primary, $button-bottom, 32%) 100%);
+    color: color.scale($primary, $lightness: -45%);
 }
 
 @mixin glass-sheen {
