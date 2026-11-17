@@ -70,8 +70,5 @@
                 margin-block: 0;
             }
         }
-        .name {
-            font-weight: 800;
-        }
     }
 </style>
