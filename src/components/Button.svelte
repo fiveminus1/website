@@ -7,10 +7,12 @@
         width?: string;
         icon?: string;
         active?: boolean;
+        // eslint-disable-next-line no-unused-vars
+        onclick?: (e: MouseEvent) => void;
         children: Snippet;
     }
 
-    let { href, class: className = "", width = "150px", icon, active = false, children }: Props = $props();
+    let { href, class: className = "", width = "150px", icon, active = false, onclick, children }: Props = $props();
 </script>
 
 {#snippet content()}
@@ -19,9 +21,9 @@
 {/snippet}
 
 {#if href}
-    <a {href} class="button {className}" class:active aria-current={active ? "page" : undefined} style:width>{@render content()}</a>
+    <a {href} {onclick} class="button {className}" class:active aria-current={active ? "page" : undefined} style:width>{@render content()}</a>
 {:else}
-    <button type="button" class="button {className}" class:active aria-pressed={active} style:width>{@render content()}</button>
+    <button type="button" {onclick} class="button {className}" class:active aria-pressed={active} style:width>{@render content()}</button>
 {/if}
 
 <style lang="scss">

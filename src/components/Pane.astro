@@ -1,0 +1,26 @@
+---
+const { title } = Astro.props;
+---
+
+<div class="pane">
+  <h1>{title}</h1>
+  <slot><p>Coming soon.</p></slot>
+</div>
+
+<style lang="scss">
+    @use "../styles/glass" as *;
+
+    .pane {
+        flex: 1;
+        padding: 24px;
+        border-radius: 16px;
+
+        @include glass-text;
+        @include glass-panel;
+
+        h1 {
+            font-weight: 300;
+            margin-block: 0 12px;
+        }
+    }
+</style>

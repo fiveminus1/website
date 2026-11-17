@@ -1,17 +1,15 @@
 ---
 import Hero from "./Hero.astro";
+import Pane from "./Pane.astro";
+import HomeView from "./HomeView.svelte";
 ---
 
 <main>
-  <div class="hero-pane">
-    <Hero />
-  </div>
+  <HomeView client:load>
+    <Hero slot="intro" />
+    <Pane slot="projects" title="Projects" />
+    <Pane slot="writing" title="Writing" />
+    <Pane slot="jobs" title="Jobs" />
+    <Pane slot="education" title="Education" />
+  </HomeView>
 </main>
-
-<style>
-    .hero-pane {
-        display: flex;
-        width: min(960px, calc(100% - 32px));
-        margin: 32px auto;
-    }
-</style>
