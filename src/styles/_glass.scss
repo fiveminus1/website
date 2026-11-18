@@ -1,6 +1,10 @@
 @use "sass:color";
 @use "colors" as *;
 
+$radius-pane:    16px; // panes
+$radius-nested:  8px; // nested panes
+$radius-control: 8px; // buttons
+
 $panel-top:    #f6f6f6;
 $panel-upper:  #e2e2e2;
 $panel-lower:  #c8c8c8;

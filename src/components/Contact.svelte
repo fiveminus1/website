@@ -39,7 +39,7 @@
         flex-direction: column;
         flex: 1;
         padding: 24px 24px;
-        border-radius: 16px;
+        border-radius: $radius-pane;
 
         @include glass-text;
         @include glass-panel;

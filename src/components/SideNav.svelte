@@ -50,7 +50,7 @@
         box-sizing: border-box;
         width: 200px;
         flex-shrink: 0;
-        border-radius: 16px;
+        border-radius: $radius-pane;
         overflow: hidden; 
         align-self: flex-start;
         position: sticky;
@@ -70,11 +70,11 @@
         display: flex;
         flex-direction: column;
         padding: 4px;
-        border-radius: 8px;
+        border-radius: $radius-nested;
     }
 
     nav :global(.side-nav-button) {
-        --button-radius: 10px;
+        --button-radius: #{$radius-control};
         justify-content: flex-start;
         padding: 0 10px;
         margin-top: -1px;
@@ -94,7 +94,7 @@
         height: 34px;
         padding: 0 18px;
         margin-top: -1px;
-        border-radius: 8px;
+        border-radius: $radius-control;
         justify-content: center;
         box-sizing: border-box;
         font-size: 0.8rem;
