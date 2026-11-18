@@ -1,5 +1,6 @@
 ---
 title: AntAlmanac Planner
+icon: /antalmanac.svg
 group: Experience
 order: 2
 subtitle: Contributor

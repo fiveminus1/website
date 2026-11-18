@@ -12,7 +12,7 @@ const groups = groupNames
     header,
     items: entries
       .filter((e) => e.data.group === header)
-      .map((e) => ({ id: e.id, label: e.data.label ?? e.data.title })),
+      .map((e) => ({ id: e.id, label: e.data.label ?? e.data.title, icon: e.data.icon })),
   }))
   .filter((g) => g.items.length);
 ---

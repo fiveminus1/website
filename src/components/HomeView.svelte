@@ -1,10 +1,11 @@
 <script lang="ts">
     import type { Snippet } from "svelte";
+    import door_open from "famfamfam-silk/dist/png/door_open.png";
     import SideNav, { type NavGroup, type NavItem } from "./SideNav.svelte";
 
     const { groups, ...panes }: { groups: NavGroup[]; [slot: string]: unknown } = $props();
 
-    const intro: NavItem = { id: "intro", label: "Introduction" };
+    const intro: NavItem = { id: "intro", label: "Introduction", icon: door_open.src };
 
     let active = $state(intro.id);
     const Current = $derived(panes[active] as Snippet | undefined);
