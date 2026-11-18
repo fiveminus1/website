@@ -1,0 +1,37 @@
+---
+import { getEntry, render } from "astro:content";
+
+const { id } = Astro.props;
+const entry = await getEntry("entries", id);
+if (!entry) throw new Error(`No content entry "${id}" in src/content/entries`);
+const { Content } = await render(entry);
+---
+
+<div class="entry">
+  <h1>{entry.data.title}</h1>
+  {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+  <Content />
+</div>
+
+<style lang="scss">
+    @use "../styles/glass" as *;
+
+    .entry {
+        flex: 1;
+        padding: 24px;
+        border-radius: 16px;
+
+        @include glass-text;
+        @include glass-panel; 
+
+        h1 {
+            font-weight: 300;
+            margin-block: 0;
+        }
+        .subtitle {
+            margin-block: 4px 12px;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+    }
+</style>

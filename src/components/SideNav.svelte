@@ -24,17 +24,19 @@
 
 <aside class="side-nav">
     <nav aria-label="Homepage sections">
-        <Button width="100%" class="side-nav-button" icon={intro.icon} active={active === intro.id} onclick={() => onselect(intro.id)}>
+        <Button width="100%" class="side-nav-button intro" icon={intro.icon} active={active === intro.id} onclick={() => onselect(intro.id)}>
             {intro.label}
         </Button>
 
         {#each groups as { header, items } (header)}
-            <div class="header">{header}</div>
-            {#each items as { id, label, icon } (id)}
-                <Button width="100%" class="side-nav-button" {icon} active={id === active} onclick={() => onselect(id)}>
-                    {label}
-                </Button>
-            {/each}
+            <div class="group">
+                <div class="header">{header}</div>
+                {#each items as { id, label, icon } (id)}
+                    <Button width="100%" class="side-nav-button" {icon} active={id === active} onclick={() => onselect(id)}>
+                        {label}
+                    </Button>
+                {/each}
+            </div>
         {/each}
     </nav>
 </aside>
@@ -58,13 +60,29 @@
     nav {
         display: flex;
         flex-direction: column;
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .group {
+        @include glass-panel;
+
+        display: flex;
+        flex-direction: column;
+        padding: 4px;
+        border-radius: 8px;
     }
 
     nav :global(.side-nav-button) {
-        --button-radius: 0;
+        --button-radius: 10px;
         justify-content: flex-start;
+        padding: 0 10px;
         margin-top: -1px;
         flex-shrink: 0;
+    }
+
+    nav > :global(.side-nav-button.intro) {
+        margin-top: 0;
     }
 
     .header {
@@ -76,12 +94,12 @@
         height: 34px;
         padding: 0 18px;
         margin-top: -1px;
+        border-radius: 8px;
+        justify-content: center;
         box-sizing: border-box;
         font-size: 0.8rem;
         font-weight: 800;
         letter-spacing: 0.08em;
-        text-transform: uppercase;
-        user-select: none;
         cursor: default;
     }
 

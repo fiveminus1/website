@@ -2,31 +2,12 @@
     import type { Snippet } from "svelte";
     import SideNav, { type NavGroup, type NavItem } from "./SideNav.svelte";
 
-    interface Props {
-        intro?: Snippet;
-        projects?: Snippet;
-        writing?: Snippet;
-        jobs?: Snippet;
-        education?: Snippet;
-        children?: Snippet;
-    }
+    const { groups, ...panes }: { groups: NavGroup[]; [slot: string]: unknown } = $props();
 
-    const panes: Props = $props();
-
-    const intro: NavItem = { id: "intro", label: "Intro" };
-    const groups: NavGroup[] = [
-        { header: "Work", items: [
-            { id: "projects", label: "Projects" },
-            { id: "writing", label: "Writing" },
-        ]},
-        { header: "Experience", items: [
-            { id: "jobs", label: "Jobs" },
-            { id: "education", label: "Education" },
-        ]},
-    ];
+    const intro: NavItem = { id: "intro", label: "Introduction" };
 
     let active = $state(intro.id);
-    const Current = $derived(panes[active as keyof Props]);
+    const Current = $derived(panes[active] as Snippet | undefined);
 </script>
 
 <div class="home">

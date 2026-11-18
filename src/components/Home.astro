@@ -1,15 +1,27 @@
 ---
+import { getCollection } from "astro:content";
 import Hero from "./Hero.astro";
-import Pane from "./Pane.astro";
+import Entry from "./Entry.astro";
 import HomeView from "./HomeView.svelte";
+
+const entries = (await getCollection("entries")).sort((a, b) => a.data.order - b.data.order);
+
+const groupNames = ["Experience", "Other"] as const;
+const groups = groupNames
+  .map((header) => ({
+    header,
+    items: entries
+      .filter((e) => e.data.group === header)
+      .map((e) => ({ id: e.id, label: e.data.label ?? e.data.title })),
+  }))
+  .filter((g) => g.items.length);
 ---
 
 <main>
-  <HomeView client:load>
+  <HomeView client:load {groups}>
     <Hero slot="intro" />
-    <Pane slot="projects" title="Projects" />
-    <Pane slot="writing" title="Writing" />
-    <Pane slot="jobs" title="Jobs" />
-    <Pane slot="education" title="Education" />
+    {entries.map((e) => (
+      <Fragment slot={e.id}><Entry id={e.id} /></Fragment>
+    ))}
   </HomeView>
 </main>
