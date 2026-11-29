@@ -1,7 +1,6 @@
 ---
 import "@fontsource/libre-franklin/400.css";
 import "../styles/global.scss";
-import Navbar from "../components/Navbar.svelte";
 import Footer from "../components/Footer.svelte";
 
 const { title = "Jeremiah Soe" } = Astro.props;
@@ -18,7 +17,6 @@ const { title = "Jeremiah Soe" } = Astro.props;
         <title>{title}</title>
     </head>
     <body>
-        <Navbar path={Astro.url.pathname} />
         <slot />
         <Footer />
     </body>

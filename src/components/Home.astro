@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import Hero from "./Hero.astro";
 import Entry from "./Entry.astro";
+import About from "./About.astro";
+import Contact from "./Contact.svelte";
 import HomeView from "./HomeView.svelte";
 
 const entries = (await getCollection("entries")).sort((a, b) => a.data.order - b.data.order);
@@ -20,6 +22,8 @@ const groups = groupNames
 <main>
   <HomeView client:load {groups}>
     <Hero slot="intro" />
+    <About slot="about" />
+    <Contact slot="contact" client:load />
     {entries.map((e) => (
       <Fragment slot={e.id}><Entry id={e.id} /></Fragment>
     ))}

@@ -15,11 +15,13 @@
     interface Props {
         groups: NavGroup[];
         intro: NavItem;
+        pages?: NavItem[];
         active: string;
-        onselect: () => void;
+        // eslint-disable-next-line no-unused-vars 
+        onselect: (id: string) => void;
     }
 
-    let { groups, intro, active, onselect }: Props = $props();
+    let { groups, intro, pages = [], active, onselect }: Props = $props();
 </script>
 
 <aside class="side-nav">
@@ -27,6 +29,12 @@
         <Button width="100%" class="side-nav-button intro" icon={intro.icon} active={active === intro.id} onclick={() => onselect(intro.id)}>
             {intro.label}
         </Button>
+
+        {#each pages as { id, label, icon } (id)}
+            <Button width="100%" class="side-nav-button" {icon} active={id === active} onclick={() => onselect(id)}>
+                {label}
+            </Button>
+        {/each}
 
         {#each groups as { header, items } (header)}
             <div class="group">
