@@ -8,6 +8,15 @@ body {
     font-family: "Libre Franklin", sans-serif;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20px; 
+    z-index: -1;
+    background: url("/light_background.jpeg") center / cover no-repeat;
+    filter: blur(6px);
+}
+
 a {
   color: $primary;
   text-decoration: none;

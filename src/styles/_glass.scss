@@ -12,6 +12,7 @@ $panel-bottom: #d6d6d6;
 $panel-border: #888;
 $panel-split-start: 35%;
 $panel-split-end:   65%;
+$panel-opacity:     .65; 
 
 $button-top:          #e6e6e6;
 $button-mid:          #c2c2c2;
@@ -20,6 +21,7 @@ $button-hover-top:    #f0f0f0;
 $button-hover-mid:    #cfcfcf;
 $button-hover-bottom: #a8a8a8;
 $button-border:       #888;
+$button-opacity:      .8; 
 
 @mixin glass-text {
     color: #333;
@@ -29,7 +31,11 @@ $button-border:       #888;
 @mixin glass-panel {
     background:
         radial-gradient(ellipse 55% 130% at 50% 120%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%),
-        linear-gradient(to bottom, $panel-top 0%, $panel-upper $panel-split-start, $panel-lower $panel-split-end, $panel-bottom 100%);
+        linear-gradient(to bottom,
+            color.change($panel-top, $alpha: $panel-opacity) 0%,
+            color.change($panel-upper, $alpha: $panel-opacity) $panel-split-start,
+            color.change($panel-lower, $alpha: $panel-opacity) $panel-split-end,
+            color.change($panel-bottom, $alpha: $panel-opacity) 100%);
     border: 1px solid $panel-border;
     box-shadow:
         inset 0 1px 0 #fff,
@@ -38,7 +44,10 @@ $button-border:       #888;
 }
 
 @mixin glass-button {
-    background: linear-gradient(to bottom, $button-top 0%, $button-mid 45%, $button-bottom 100%);
+    background: linear-gradient(to bottom,
+        color.change($button-top, $alpha: $button-opacity) 0%,
+        color.change($button-mid, $alpha: $button-opacity) 45%,
+        color.change($button-bottom, $alpha: $button-opacity) 100%);
     border: 1px solid $button-border;
     box-shadow:
         inset 0 1px 0 #fff,
@@ -46,13 +55,16 @@ $button-border:       #888;
 }
 
 @mixin glass-button-hover {
-    background: linear-gradient(to bottom, $button-hover-top 0%, $button-hover-mid 45%, $button-hover-bottom 100%);
+    background: linear-gradient(to bottom,
+        color.change($button-hover-top, $alpha: $button-opacity) 0%,
+        color.change($button-hover-mid, $alpha: $button-opacity) 45%,
+        color.change($button-hover-bottom, $alpha: $button-opacity) 100%);
 }
 @mixin glass-button-active {
     background: linear-gradient(to bottom,
-        color.mix($primary, $button-top, 12%) 0%,
-        color.mix($primary, $button-mid, 22%) 45%,
-        color.mix($primary, $button-bottom, 32%) 100%);
+        color.change(color.mix($primary, $button-top, 12%), $alpha: $button-opacity) 0%,
+        color.change(color.mix($primary, $button-mid, 22%), $alpha: $button-opacity) 45%,
+        color.change(color.mix($primary, $button-bottom, 32%), $alpha: $button-opacity) 100%);
     color: color.scale($primary, $lightness: -45%);
 }
 
