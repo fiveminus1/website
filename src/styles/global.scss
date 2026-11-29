@@ -13,7 +13,9 @@ body::before {
     position: fixed;
     inset: -20px; 
     z-index: -1;
-    background: url("/light_background.jpeg") center / cover no-repeat;
+    background:
+        linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .25)),
+        url("/light_background.jpeg") center / cover no-repeat;
     filter: blur(6px);
 }
 

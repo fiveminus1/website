@@ -1,0 +1,28 @@
+---
+import { Content } from "../content/about.md";
+---
+
+<div class="about">
+  <h1>About me and this website</h1>
+  <Content />
+</div>
+
+<style lang="scss">
+  @use "../styles/glass" as *;
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+    border-radius: $radius-pane;
+
+    @include glass-text;
+    @include glass-panel;
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
+</style>

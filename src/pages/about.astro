@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import About from "../components/About.astro";
+---
+
+<Layout title="About | Jeremiah Soe">
+	<main>
+		<About />
+	</main>
+</Layout>
+
+<style>
+	main {
+		display: flex;
+		width: min(960px, calc(100% - 32px));
+		min-height: 280px;
+		margin: 32px auto;
+	}
+</style>

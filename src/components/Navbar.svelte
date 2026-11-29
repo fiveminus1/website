@@ -9,7 +9,7 @@
 
     const items = [
         { href: "/", label: "Home", icon: house.src },
-        { href: "/#about", label: "About", icon: user.src },
+        { href: "/about", label: "About", icon: user.src },
         { href: "/contact", label: "Contact", icon: email.src },
     ];
 
