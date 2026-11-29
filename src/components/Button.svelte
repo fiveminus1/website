@@ -60,11 +60,24 @@
         &:hover {
             @include glass-button-hover;
             transform: scale(1.02);
+            text-decoration: underline;
             z-index: 1;
+        }
+
+        &.action {
+            @include glass-button-action;
+
+            &:hover {
+                @include glass-button-action-hover;
+            }
         }
 
         &.active {
             @include glass-button-active;
+
+            &:hover {
+                transform: none;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {

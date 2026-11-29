@@ -1,7 +1,8 @@
 @use "sass:color";
+@use "sass:math";
 @use "colors" as *;
 
-$radius-pane:    16px; // panes
+$radius-pane:    20px; // panes
 $radius-nested:  8px; // nested panes
 $radius-control: 8px; // buttons
 
@@ -12,7 +13,7 @@ $panel-bottom: #d6d6d6;
 $panel-border: #888;
 $panel-split-start: 35%;
 $panel-split-end:   65%;
-$panel-opacity:     .65; 
+$panel-opacity:     .45; 
 
 $button-top:          #e6e6e6;
 $button-mid:          #c2c2c2;
@@ -21,7 +22,7 @@ $button-hover-top:    #f0f0f0;
 $button-hover-mid:    #cfcfcf;
 $button-hover-bottom: #a8a8a8;
 $button-border:       #888;
-$button-opacity:      .8; 
+$button-opacity:      .3;
 
 @mixin glass-text {
     color: #333;
@@ -62,10 +63,29 @@ $button-opacity:      .8;
 }
 @mixin glass-button-active {
     background: linear-gradient(to bottom,
-        color.change(color.mix($primary, $button-top, 12%), $alpha: $button-opacity) 0%,
-        color.change(color.mix($primary, $button-mid, 22%), $alpha: $button-opacity) 45%,
-        color.change(color.mix($primary, $button-bottom, 32%), $alpha: $button-opacity) 100%);
+        color.change($button-top, $alpha: $button-opacity) 0%,
+        color.change($button-mid, $alpha: $button-opacity) 20%,
+        color.change($button-bottom, $alpha: $button-opacity) 40%,
+        color.change(color.scale($primary, $lightness: -40%), $alpha: $button-opacity) 40%,
+        color.change(color.scale($primary, $lightness: 45%, $saturation: 30%), $alpha: math.min(1, $button-opacity + .4)) 100%);
     color: color.scale($primary, $lightness: -45%);
+}
+
+@mixin glass-button-action {
+    background: linear-gradient(to bottom,
+        color.change(color.scale($primary, $lightness: 35%, $saturation: 20%), $alpha: math.min(1, $button-opacity + .4)) 0%,
+        color.change($primary, $alpha: math.min(1, $button-opacity + .4)) 45%,
+        color.change(color.scale($primary, $lightness: -25%), $alpha: math.min(1, $button-opacity + .4)) 100%);
+    border-color: color.scale($primary, $lightness: -35%);
+    color: #fff;
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, .45);
+}
+
+@mixin glass-button-action-hover {
+    background: linear-gradient(to bottom,
+        color.change(color.scale($primary, $lightness: 50%, $saturation: 20%), $alpha: math.min(1, $button-opacity + .4)) 0%,
+        color.change(color.scale($primary, $lightness: 15%), $alpha: math.min(1, $button-opacity + .4)) 45%,
+        color.change($primary, $alpha: math.min(1, $button-opacity + .4)) 100%);
 }
 
 @mixin glass-button-header {
@@ -88,7 +108,7 @@ $button-opacity:      .8;
         right: 0;
         height: 55%;
         border-radius: inherit;
-        background: linear-gradient(to bottom, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0));
+        background: linear-gradient(to bottom, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0));
         pointer-events: none;
     }
 }

@@ -1,4 +1,6 @@
 <script lang="ts">
+    import sound from "famfamfam-silk/dist/png/sound.png";
+    import contrast from "famfamfam-silk/dist/png/contrast.png";
     import Button from "./Button.svelte";
 
     export interface NavItem {
@@ -46,11 +48,24 @@
                 {/each}
             </div>
         {/each}
+        
+        <div class="group last">
+          <Button width="100%" class="side-nav-button sounds action" icon={sound.src} onclick={() => onselect(intro.id)}>
+              Sounds On
+          </Button>
+          <Button width="100%" class="side-nav-button theme action" icon={contrast.src} onclick={() => onselect(intro.id)}>
+              Dark Mode  
+          </Button>
+        </div>
+
     </nav>
 </aside>
 
 <style lang="scss">
     @use "../styles/glass" as *;
+
+    $radius-corner: 24px;
+    $radius-action: 4px;
 
     .side-nav {
         @include glass-panel;
@@ -78,7 +93,20 @@
         display: flex;
         flex-direction: column;
         padding: 4px;
+        gap: 2px;
         border-radius: $radius-nested;
+
+        &.last {
+            border-bottom-left-radius: $radius-corner;
+        }
+    }
+
+    nav :global(.side-nav-button.action) {
+        --button-radius: #{$radius-action};
+    }
+
+    nav :global(.side-nav-button.theme) {
+        border-bottom-left-radius: $radius-corner - 4px;
     }
 
     nav :global(.side-nav-button) {

@@ -18,7 +18,7 @@
     <img src="/github.svg" alt="" width="48" height="48" />
     <div class="text">
       <h3>GitHub</h3>
-      <a href="https://github.com/fiveminus1">github.com/fiveminus1</a>
+      <a href="https://github.com/fiveminus1">/fiveminus1</a>
     </div>
   </div>
   <div class="contact-method">
