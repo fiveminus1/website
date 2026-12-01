@@ -1,6 +1,7 @@
 <script lang="ts">
-    import sound from "famfamfam-silk/dist/png/sound.png";
-    import contrast from "famfamfam-silk/dist/png/contrast.png";
+    import soundOn from "famfamfam-silk/dist/png/sound.png";
+    import soundOff from "famfamfam-silk/dist/png/sound_mute.png";
+    import { sound } from "../lib/sound.svelte";
     import Button from "./Button.svelte";
 
     export interface NavItem {
@@ -50,12 +51,12 @@
         {/each}
         
         <div class="group last">
-          <Button width="100%" class="side-nav-button sounds action" icon={sound.src} onclick={() => onselect(intro.id)}>
-              Sounds On
+          <Button width="100%" class="side-nav-button sounds action" icon={sound.enabled ? soundOn.src : soundOff.src} onclick={() => (sound.enabled = !sound.enabled)}>
+              Sounds {sound.enabled ? "On" : "Off"}
           </Button>
-          <Button width="100%" class="side-nav-button theme action" icon={contrast.src} onclick={() => onselect(intro.id)}>
+          <!-- <Button width="100%" class="side-nav-button theme action" icon={contrast.src} onclick={() => onselect(intro.id)}>
               Dark Mode  
-          </Button>
+          </Button> -->
         </div>
 
     </nav>
@@ -105,7 +106,7 @@
         --button-radius: #{$radius-action};
     }
 
-    nav :global(.side-nav-button.theme) {
+    nav :global(.side-nav-button.sounds) {
         border-bottom-left-radius: $radius-corner - 4px;
     }
 

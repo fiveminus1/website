@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
-import { technologyIcons } from "../data/technologies";
+import { technologyIcons } from "../lib/technologyIcons";
 
 const { id } = Astro.props;
 const entry = await getEntry("entries", id);

@@ -3,6 +3,7 @@
     import door_open from "famfamfam-silk/dist/png/door_open.png";
     import user from "famfamfam-silk/dist/png/user.png";
     import email from "famfamfam-silk/dist/png/email.png";
+    import { playClick } from "../lib/sound.svelte";
     import SideNav, { type NavGroup, type NavItem } from "./SideNav.svelte";
 
     const { groups, ...panes }: { groups: NavGroup[]; [slot: string]: unknown } = $props();
@@ -27,6 +28,10 @@
         expanded = expanded === id ? null : id;
     }
 </script>
+
+<svelte:document onclick={(e) => {
+    if ((e.target as HTMLElement).closest("button, .button")) playClick();
+}} />
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
