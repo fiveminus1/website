@@ -85,7 +85,7 @@
         display: flex;
         flex-direction: column;
         gap: 4px;
-        padding: 10px 6px;
+        padding: 8px 6px;
     }
 
     .group {
