@@ -8,7 +8,7 @@ import HomeView from "./HomeView.svelte";
 
 const entries = (await getCollection("entries")).sort((a, b) => a.data.order - b.data.order);
 
-const groupNames = ["Experience", "Other"] as const;
+const groupNames = ["Work", "Experience"] as const;
 const groups = groupNames
   .map((header) => ({
     header,

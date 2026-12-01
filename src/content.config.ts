@@ -8,7 +8,7 @@ const entries = defineCollection({
     title: z.string(),
     label: z.string().optional(),
     icon: z.string().optional(), 
-    group: z.enum(["Experience", "Other"]),
+    group: z.enum(["Work", "Experience"]),
     order: z.number().default(0),
     subtitle: z.string().optional(),
     technologies: z.array(z.string()).default([]),
