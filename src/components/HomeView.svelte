@@ -32,7 +32,7 @@
 <div
     class="home"
     onclick={(e) => {
-        const id = (e.target as HTMLElement).closest<HTMLElement>("[data-goto]")?.dataset.goto;
+        const id = (e.target as HTMLElement).closest<HTMLElement>("[data-addpane]")?.dataset.addpane;
         if (id) toggle(id);
     }}
 >

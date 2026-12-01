@@ -5,19 +5,19 @@ interface Props {
 const { id } = Astro.props;
 ---
 
-<button type="button" class="goto" data-goto={id}><slot /></button>
+<button type="button" class="addpane" data-addpane={id}><slot /></button>
 
 <style>
-  .goto {
+  .addpane {
     all: unset;
     cursor: pointer;
     text-decoration: underline dotted;
     text-underline-offset: 3px;
   }
-  .goto:hover {
+  .addpane:hover {
     opacity: 0.7;
   }
-  .goto:focus-visible {
+  .addpane:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 2px;
   }
