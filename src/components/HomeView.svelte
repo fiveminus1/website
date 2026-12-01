@@ -14,13 +14,34 @@
     ];
 
     let active = $state(intro.id);
-    const Current = $derived(panes[active] as Snippet | undefined);
+    let expanded = $state<string | null>(null);
+    const open = $derived(expanded ? [active, expanded] : [active]);
+
+    function select(id: string) {
+        active = id;
+        expanded = null;
+    }
+
+    function toggle(id: string) {
+        if (id === active) return;
+        expanded = expanded === id ? null : id;
+    }
 </script>
 
-<div class="home">
-    <SideNav {groups} {intro} {pages}{active} onselect={(id) => (active = id)} />
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div
+    class="home"
+    onclick={(e) => {
+        const id = (e.target as HTMLElement).closest<HTMLElement>("[data-goto]")?.dataset.goto;
+        if (id) toggle(id);
+    }}
+>
+    <SideNav {groups} {intro} {pages} active={open} onselect={select} />
     <div class="pane">
-        {#if Current}{@render Current()}{/if}
+        {#each open as id (id)}
+            {@const Pane = panes[id] as Snippet | undefined}
+            {#if Pane}{@render Pane()}{/if}
+        {/each}
     </div>
 </div>
 
@@ -34,6 +55,8 @@
     }
     .pane {
         display: flex;
+        flex-direction: column;
+        gap: 16px;
         flex: 1;
         min-width: 0;
     }

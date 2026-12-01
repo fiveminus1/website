@@ -18,7 +18,7 @@
         groups: NavGroup[];
         intro: NavItem;
         pages?: NavItem[];
-        active: string;
+        active: string[];
         // eslint-disable-next-line no-unused-vars 
         onselect: (id: string) => void;
     }
@@ -28,12 +28,12 @@
 
 <aside class="side-nav">
     <nav aria-label="Homepage sections">
-        <Button width="100%" class="side-nav-button intro" icon={intro.icon} active={active === intro.id} onclick={() => onselect(intro.id)}>
+        <Button width="100%" class="side-nav-button intro" icon={intro.icon} active={active.includes(intro.id)} onclick={() => onselect(intro.id)}>
             {intro.label}
         </Button>
 
         {#each pages as { id, label, icon } (id)}
-            <Button width="100%" class="side-nav-button" {icon} active={id === active} onclick={() => onselect(id)}>
+            <Button width="100%" class="side-nav-button" {icon} active={active.includes(id)} onclick={() => onselect(id)}>
                 {label}
             </Button>
         {/each}
@@ -42,7 +42,7 @@
             <div class="group">
                 <div class="header">{header}</div>
                 {#each items as { id, label, icon } (id)}
-                    <Button width="100%" class="side-nav-button" {icon} active={id === active} onclick={() => onselect(id)}>
+                    <Button width="100%" class="side-nav-button" {icon} active={active.includes(id)} onclick={() => onselect(id)}>
                         {label}
                     </Button>
                 {/each}
