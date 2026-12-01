@@ -1,0 +1,39 @@
+---
+title: AntAlmanac Planner
+icon: /antalmanac.svg
+group: Experience
+order: 2
+subtitle: Software Developer
+technologies:
+  - TypeScript
+  - React
+  - Material UI
+  - SCSS
+  - Next.js
+  - Drizzle ORM
+  - PostgreSQL 
+---
+
+import Figure from "../../components/Figure.astro";
+import popover from "../../assets/aap-popover.png";
+import reviewform from "../../assets/aap-review-form.png";
+import prs from "../../assets/aap-mui-prs.png";
+
+
+
+[**AntAlmanac Planner**](https://antalmanac.com/planner) is the premier course planning and discovery tool at UC Irvine, developed by student developers at [ICSSC Projects](https://icssc.club/projects). It allows you to search for courses and professors, see past data/reviews about them, and create four-year academic planners tailored to your major/minor. Prior to a [merge](https://docs.icssc.club/docs/about/antalmanac/merge) with [AntAlmanac Scheduler](https://antalmanac.com), AAP was known as **PeterPortal** *(more info on this below!)*. 
+
+I joined the team unofficially in April 2025; that year, I was Public Relations Chair at ICSSC and was invited to work on an issue for what was PeterPortal (footnote to be added!) at the time. My first PR was adding the following Recent Offerings table; I've also worked on implementing two review form redesigns, of which the most recent one is shown below!
+
+<div style={{ padding: "0 24px", display: "flex", gap: "16px", alignItems: "flex-start" }}>
+  <Figure src={popover} alt="AAP's Course Popover & Recent Offerings Table" caption="AAP's Course Popover & Recent Offerings Table" height={400} />
+  <Figure src={reviewform} alt="AAP's Review Form" caption="AAP's Review Form" height={400} />
+</div>
+
+As mentioned earlier, PeterPortal [merged](https://docs.icssc.club/docs/about/antalmanac/merge) with AntAlmanac in February 2026. As part of the effort by both teams to make this technically possible, a lot of work was put into migrating PeterPortal's tech stack to align with AntAlmanac's; in particular, I owned the majority of our transition from [**Bootstrap**](https://getbootstrap.com/) to [**Material UI (MUI)**](https://mui.com/material-ui/).
+
+<Figure src={prs} height={400} alt="A couple of the PRs I worked on in migrating AAP to MUI" caption="A couple of the PRs I worked on in migrating AAP to MUI" />
+
+Though this may sound relatively straightforward, a lot of PeterPortal's frontend consisted of one-off components and SCSS styling, so consolidating them into a centralized MUI theme and matching AntAlmanac's design language took a *significant* amount of research and time. 
+
+Ultimately, the merge was [very successful and resulted in a roughly doubling of PeterPortal's user base](https://www.linkedin.com/posts/uci-icssc_ucirvine-ics-websiteupdate-activity-7448097410188283904-YZ9G). Today, AntAlmanac is stronger than ever, with the vast majority of UCI's undergraduate student body using it to plan their courses every quarter.

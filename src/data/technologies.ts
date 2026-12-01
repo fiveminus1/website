@@ -6,4 +6,9 @@ export const technologyIcons: Record<string, string> = {
   Angular: `${DEVICON}/angularjs/angularjs-original.svg`,
   "Express.js": `${DEVICON}/express/express-original.svg`,
   PostgreSQL: `${DEVICON}/postgresql/postgresql-original.svg`,
+  React: `${DEVICON}/react/react-original.svg`,
+  "Material UI": `${DEVICON}/materialui/materialui-original.svg`,
+  SCSS: `${DEVICON}/sass/sass-original.svg`,
+  "Next.js": `${DEVICON}/nextjs/nextjs-original.svg`,
+  "Drizzle ORM": "https://cdn.simpleicons.org/drizzle",
 };
