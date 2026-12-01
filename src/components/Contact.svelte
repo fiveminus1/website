@@ -32,7 +32,7 @@
 </div>
 
 <style lang="scss">
-  @use "../styles/glass" as *;
+  @use "../styles/textures" as *;
 
   .contact {
         display: flex;
@@ -41,8 +41,8 @@
         padding: 24px 24px;
         border-radius: $radius-pane;
 
-        @include glass-text;
-        @include glass-panel;
+        @include text;
+        @include panel;
 
         h1{
             margin-top: 0;

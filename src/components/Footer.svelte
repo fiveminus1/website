@@ -9,11 +9,11 @@
 </div>
 
 <style lang="scss">
-  @use "../styles/glass" as *;
+  @use "../styles/textures" as *;
 
   .footer {
-    @include glass-text;
-    @include glass-panel;
+    @include text;
+    @include panel;
     box-sizing: border-box;
     width: min(720px, calc(100% - 32px));
     margin: auto auto 0; 

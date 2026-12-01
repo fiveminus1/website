@@ -63,13 +63,13 @@
 </aside>
 
 <style lang="scss">
-    @use "../styles/glass" as *;
+    @use "../styles/textures" as *;
 
     $radius-corner: 24px;
     $radius-action: 4px;
 
     .side-nav {
-        @include glass-panel;
+        @include panel;
 
         box-sizing: border-box;
         width: 200px;
@@ -89,7 +89,7 @@
     }
 
     .group {
-        @include glass-panel;
+        @include panel;
 
         display: flex;
         flex-direction: column;
@@ -123,8 +123,8 @@
     }
 
     .header {
-        @include glass-sheen;
-        @include glass-button-header;
+        @include sheen;
+        @include button-header;
 
         display: flex;
         align-items: center;

@@ -27,12 +27,12 @@
 {/if}
 
 <style lang="scss">
-    @use "../styles/glass" as *;
+    @use "../styles/textures" as *;
 
     .button {
-        @include glass-sheen;
-        @include glass-text;
-        @include glass-button;
+        @include sheen;
+        @include text;
+        @include button;
 
         display: flex;
         align-items: center;
@@ -58,22 +58,22 @@
         transition: transform .15s ease;
 
         &:hover {
-            @include glass-button-hover;
+            @include button-hover;
             transform: scale(1.02);
             text-decoration: underline;
             z-index: 1;
         }
 
         &.action {
-            @include glass-button-action;
+            @include button-action;
 
             &:hover {
-                @include glass-button-action-hover;
+                @include button-action-hover;
             }
         }
 
         &.active {
-            @include glass-button-active;
+            @include button-active;
 
             &:hover {
                 transform: none;
