@@ -1,15 +1,31 @@
 ---
 import { getEntry, render } from "astro:content";
+import { technologyIcons } from "../data/technologies";
 
 const { id } = Astro.props;
 const entry = await getEntry("entries", id);
 if (!entry) throw new Error(`No content entry "${id}" in src/content/entries`);
 const { Content } = await render(entry);
+const technologies = entry.data.technologies;
 ---
 
 <div class="entry">
-  <h1>{entry.data.title}</h1>
+  <div class="heading">
+    {entry.data.icon && <img class="entry-icon" src={entry.data.icon} alt="" width="40" height="40" />}
+    <h1>{entry.data.title}</h1>
+  </div>
   {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}
+  {technologies.length > 0 && (
+    <ul class="technologies">
+      {technologies.map((name) => (
+        <li title={name}>
+          {technologyIcons[name]
+            ? <img src={technologyIcons[name]} alt={name} width="28" height="28" />
+            : <span>{name}</span>}
+        </li>
+      ))}
+    </ul>
+  )}
   <Content />
 </div>
 
@@ -24,14 +40,40 @@ const { Content } = await render(entry);
         @include glass-text;
         @include glass-panel; 
 
+        .heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .entry-icon {
+            display: block;
+            flex-shrink: 0;
+        }
         h1 {
             font-weight: 300;
             margin-block: 0;
         }
         .subtitle {
-            margin-block: 4px 12px;
+            margin-block: 8 12px;
             font-weight: 600;
             opacity: 0.7;
+        }
+        .technologies {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            list-style: none;
+            padding: 0;
+            margin: 0 0 32px;
+
+            img {
+                display: block;
+            }
+            span {
+                font-size: 0.8em;
+                opacity: 0.7;
+            }
         }
     }
 </style>

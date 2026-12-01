@@ -1,0 +1,38 @@
+---
+title: Keysight Technologies
+label: Keysight
+icon: /keysight.svg
+group: Experience
+order: 1
+subtitle: Software Engineer Intern
+technologies:
+  - TypeScript
+  - C++
+  - Angular
+  - Express.js
+  - PostgreSQL
+---
+
+import Figure from "../../components/Figure.astro";
+import antenna from "../../assets/fieldfox-antenna.png";
+import manualdf from "../../assets/fieldfox-manual-df.png";
+import manualaoa from "../../assets/ksms-measurements.png";
+
+
+
+I interned at [**Keysight Technologies**](https://www.keysight.com/) from June to September of 2026. During my time there, I contributed to the development of the [**Keysight Spectrum Management Software (KSMS)**](https://www.keysight.com/us/en/products/all-instrument-software/fieldfox-handheld-analyzer-software/ksms-software.html). Specifically, I worked on the integration of an [Angle of Arrival](https://en.wikipedia.org/wiki/Direction_of_arrival) feature.
+
+My intern project integrated KSMS with [FieldFox Spectrum Analyzers](https://www.keysight.com/us/en/products/signal-spectrum-and-wireless-analyzers/handheld-analyzers.html) and [Handheld Direction-Finding Antennas](https://www.keysight.com/us/en/product/85574A/handheld-direction-finding-antenna.html) to triangulate the source of a signal. 
+
+<div style={{ padding: "0 24px", display: "flex", gap: "16px", alignItems: "flex-start" }}>
+  <Figure src={antenna} alt="FieldFox & DF Antenna" caption="FieldFox & DF Antenna" height={300} />
+  <Figure src={manualdf} alt="Manual DF mode on a FieldFox" caption="Manual DF mode on a FieldFox" height={300} />
+</div>
+
+
+My work consisted of building an **Angular** frontend tab for the feature, implementing middleware API endpoints, **C++ drivers** that communicated with FieldFox via [**SCPI**](https://en.wikipedia.org/wiki/Standard_Commands_for_Programmable_Instruments), **PostgreSQL** schemas to store historical sessions, as well as integrating stored sessions to support KSMS's playback mode.
+
+<Figure src={manualaoa} alt="KSMS Manual AoA Mode (not up-to-date)" caption="KSMS Manual AoA Mode (not up-to-date)" height={300} />
+
+
+Prior to Keysight, I had little to no experience with programming anything hardware. Working on KSMS definitely sparked my interest in the field, and it was great to deepen my full-stack experience.
