@@ -2,30 +2,18 @@
 @use "sass:math";
 @use "colors" as *;
 
-$radius-pane:    20px; // panes
-$radius-nested:  8px; // nested panes
+$radius-pane: 20px; // panes
+$radius-nested: 8px; // nested panes
 $radius-control: 8px; // buttons
 
-$panel-top:    #f6f6f6;
-$panel-upper:  #e2e2e2;
-$panel-lower:  #c8c8c8;
-$panel-bottom: #d6d6d6;
-$panel-border: #888;
 $panel-split-start: 35%;
-$panel-split-end:   65%;
-$panel-opacity:     .45; 
+$panel-split-end: 65%;
+$panel-opacity: .45; 
 
-$button-top:          #e6e6e6;
-$button-mid:          #c2c2c2;
-$button-bottom:       #9a9a9a;
-$button-hover-top:    #f0f0f0;
-$button-hover-mid:    #cfcfcf;
-$button-hover-bottom: #a8a8a8;
-$button-border:       #888;
-$button-opacity:      .3;
+$button-opacity: .3;
 
 @mixin glass-text {
-    color: #333;
+    color: $text;
     // text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
 }
 
@@ -39,7 +27,7 @@ $button-opacity:      .3;
             color.change($panel-bottom, $alpha: $panel-opacity) 100%);
     border: 1px solid $panel-border;
     box-shadow:
-        inset 0 1px 0 #fff,
+        inset 0 1px 0 $highlight,
         inset 0 -1px 0 rgba(255, 255, 255, .5),
         0 2px 6px rgba(0, 0, 0, .25);
 }
@@ -51,7 +39,7 @@ $button-opacity:      .3;
         color.change($button-bottom, $alpha: $button-opacity) 100%);
     border: 1px solid $button-border;
     box-shadow:
-        inset 0 1px 0 #fff,
+        inset 0 1px 0 $highlight,
         0 2px 4px rgba(0, 0, 0, .35);
 }
 
@@ -77,7 +65,7 @@ $button-opacity:      .3;
         color.change($primary, $alpha: math.min(1, $button-opacity + .4)) 45%,
         color.change(color.scale($primary, $lightness: -25%), $alpha: math.min(1, $button-opacity + .4)) 100%);
     border-color: color.scale($primary, $lightness: -35%);
-    color: #fff;
+    color: $highlight;
     text-shadow: 0 -1px 0 rgba(0, 0, 0, .45);
 }
 
@@ -89,10 +77,10 @@ $button-opacity:      .3;
 }
 
 @mixin glass-button-header {
-    background: linear-gradient(to bottom, #a8a8a8 0%, #858585 45%, #686868 100%);
-    border: 1px solid #555;
+    background: linear-gradient(to bottom, $header-top 0%, $header-mid 45%, $header-bottom 100%);
+    border: 1px solid $header-border;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
-    color: #f2f2f2;
+    color: $text-on-dark;
     text-shadow: 0 -1px 0 rgba(0, 0, 0, .5);
 }
 
