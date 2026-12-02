@@ -1,7 +1,7 @@
 <script lang="ts">
     import soundOn from "famfamfam-silk/dist/png/sound.png";
     import soundOff from "famfamfam-silk/dist/png/sound_mute.png";
-    import { sound } from "../lib/sound.svelte";
+    import { sound } from "../util/sound.svelte";
     import Button from "./Button.svelte";
 
     export interface NavItem {

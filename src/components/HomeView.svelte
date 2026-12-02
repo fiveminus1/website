@@ -3,11 +3,13 @@
     import door_open from "famfamfam-silk/dist/png/door_open.png";
     import user from "famfamfam-silk/dist/png/user.png";
     import email from "famfamfam-silk/dist/png/email.png";
-    import { playClick } from "../lib/sound.svelte";
+    import { playClick } from "../util/sound.svelte";
     import Button from "./Button.svelte";
+    import Carousel from "./Carousel.svelte";
+    import type { Slide } from "../util/slides";
     import SideNav, { type NavGroup, type NavItem } from "./SideNav.svelte";
 
-    const { groups, ...panes }: { groups: NavGroup[]; [slot: string]: unknown } = $props();
+    const { groups, slides = [], ...panes }: { groups: NavGroup[]; slides?: Slide[]; [slot: string]: unknown } = $props();
 
     const intro: NavItem = { id: "intro", label: "Introduction", icon: door_open.src };
     const pages: NavItem[] = [
@@ -36,6 +38,7 @@
     if ((e.target as HTMLElement).closest("button, .button")) playClick();
 }} />
 
+<div class="page">
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <div
     class="home"
@@ -56,6 +59,8 @@
         {/each}
     </div>
 </div>
+{#if active === intro.id && !expanded}<Carousel {slides} />{/if}
+</div>
 
 <style lang="scss">
     @use "../styles/textures" as *;
@@ -63,12 +68,14 @@
     .mobile-bar {
         display: none;
     }
+    .page {
+        width: min(960px, calc(100% - 32px));
+        margin: 32px auto;
+    }
     .home {
         display: flex;
         gap: 16px;
         align-items: flex-start;
-        width: min(960px, calc(100% - 32px));
-        margin: 32px auto;
     }
     .pane {
         display: flex;
@@ -78,10 +85,12 @@
         min-width: 0;
     }
     @media (max-width: 720px) {
+        .page {
+            margin-top: 8px;
+        }
         .home {
             flex-direction: column;
             align-items: stretch;
-            margin-top: 8px;
             gap: 8px;
         }
         .mobile-bar {
