@@ -55,7 +55,6 @@
         border-radius: var(--button-radius, 999px);
 
         transform-origin: var(--button-origin, center);
-        transition: transform .15s ease;
 
         &:hover {
             @include button-hover;
@@ -78,10 +77,6 @@
             &:hover {
                 transform: none;
             }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            transition: none; 
         }
     }
 </style>
