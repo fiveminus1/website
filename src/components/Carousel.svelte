@@ -96,7 +96,7 @@
     .carousel {
         position: relative;
         box-sizing: border-box;
-        margin-top: 72px;
+        margin-block: auto;
         padding: 0 48px;
         width: min(1240px, calc(100vw - 48px));
         margin-left: 50%;

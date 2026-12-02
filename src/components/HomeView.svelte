@@ -69,6 +69,9 @@
         display: none;
     }
     .page {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
         width: min(960px, calc(100% - 32px));
         margin: 32px auto;
     }
