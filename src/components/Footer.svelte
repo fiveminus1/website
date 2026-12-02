@@ -1,11 +1,13 @@
 <script>
+  import svelte from "../assets/icons/svelte.webp";
+  import astro from "../assets/icons/astro.svg";
   const year = new Date().getFullYear();
 </script>
 
 <div class="footer">
   Copyright (c) {year} Jeremiah Soe. Built with 
-  <a href="https://svelte.dev/"><img class="logo" src="/svelte.webp" alt="" />Svelte</a> and 
-  <a href="https://astro.build/"><img class="logo" src="/astro.svg" alt="" />Astro</a>. 
+  <a href="https://svelte.dev/"><img class="logo" src={svelte.src} alt="" />Svelte</a> and 
+  <a href="https://astro.build/"><img class="logo" src={astro.src} alt="" />Astro</a>. 
 </div>
 
 <style lang="scss">

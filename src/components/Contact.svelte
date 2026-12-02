@@ -1,5 +1,7 @@
 <script lang="ts">
   import email from "famfamfam-silk/dist/png/email.png";
+  import github from "../assets/icons/github.svg";
+  import linkedin from "../assets/icons/linkedin.svg";
 </script>
 
 <div class="contact">
@@ -15,14 +17,14 @@
     </div>
   </div>
   <div class="contact-method">
-    <img src="/github.svg" alt="" width="48" height="48" />
+    <img src={github.src} alt="" width="48" height="48" />
     <div class="text">
       <h3>GitHub</h3>
       <a href="https://github.com/fiveminus1">/fiveminus1</a>
     </div>
   </div>
   <div class="contact-method">
-    <img src="/linkedin.svg" alt="" width="48" height="48" />
+    <img src={linkedin.src} alt="" width="48" height="48" />
     <div class="text">
       <h3>LinkedIn</h3>
       <a href="https://www.linkedin.com/in/jeremiah-soe/">/in/jeremiah-soe</a>

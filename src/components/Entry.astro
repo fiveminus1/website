@@ -11,7 +11,7 @@ const technologies = entry.data.technologies;
 
 <div class="entry">
   <div class="heading">
-    {entry.data.icon && <img class="entry-icon" src={entry.data.icon} alt="" width="40" height="40" />}
+    {entry.data.icon && <img class="entry-icon" src={entry.data.icon.src} alt="" width="40" height="40" />}
     <h1>{entry.data.title}</h1>
   </div>
   {entry.data.subtitle && <p class="subtitle">{entry.data.subtitle}</p>}

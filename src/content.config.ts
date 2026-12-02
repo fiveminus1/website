@@ -4,10 +4,10 @@ import { z } from "astro/zod";
 
 const entries = defineCollection({
   loader: glob({ pattern: "*.{md,mdx}", base: "./src/content/entries" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     label: z.string().optional(),
-    icon: z.string().optional(), 
+    icon: image().optional(),
     group: z.enum(["Work", "Experience"]),
     order: z.number().default(0),
     subtitle: z.string().optional(),
