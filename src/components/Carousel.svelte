@@ -223,15 +223,18 @@
             width: auto;
             margin-left: 0;
             transform: none;
-            padding: 12px 44px;
+            margin-top: 16px;
+            padding: 12px 0;
         }
         .viewport {
             aspect-ratio: 3 / 2;
         }
         .slide {
-            flex-basis: 100%;
-            padding: 0 0 8px;
-            opacity: 1;
+            flex-basis: 94%;
+            padding: 0 4px 8px;
+        }
+        .arrow {
+            display: none;
         }
     }
 </style>
