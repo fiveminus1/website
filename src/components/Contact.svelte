@@ -20,14 +20,14 @@
     <img src={github.src} alt="" width="48" height="48" />
     <div class="text">
       <h3>GitHub</h3>
-      <a href="https://github.com/fiveminus1">/fiveminus1</a>
+      <a href="https://github.com/fiveminus1" target="_blank" rel="noopener noreferrer">/fiveminus1</a>
     </div>
   </div>
   <div class="contact-method">
     <img src={linkedin.src} alt="" width="48" height="48" />
     <div class="text">
       <h3>LinkedIn</h3>
-      <a href="https://www.linkedin.com/in/jeremiah-soe/">/in/jeremiah-soe</a>
+      <a href="https://www.linkedin.com/in/jeremiah-soe/" target="_blank" rel="noopener noreferrer">/in/jeremiah-soe</a>
     </div>
   </div>
 

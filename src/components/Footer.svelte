@@ -6,8 +6,8 @@
 
 <div class="footer">
   Copyright (c) {year} Jeremiah Soe. Built with 
-  <a href="https://svelte.dev/"><img class="logo" src={svelte.src} alt="" />Svelte</a> and 
-  <a href="https://astro.build/"><img class="logo" src={astro.src} alt="" />Astro</a>. 
+  <a href="https://svelte.dev/" target="_blank" rel="noopener noreferrer"><img class="logo" src={svelte.src} alt="" />Svelte</a> and 
+  <a href="https://astro.build/" target="_blank" rel="noopener noreferrer"><img class="logo" src={astro.src} alt="" />Astro</a>. 
 </div>
 
 <style lang="scss">
