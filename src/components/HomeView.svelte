@@ -4,6 +4,7 @@
     import user from "famfamfam-silk/dist/png/user.png";
     import email from "famfamfam-silk/dist/png/email.png";
     import { playClick } from "../lib/sound.svelte";
+    import Button from "./Button.svelte";
     import SideNav, { type NavGroup, type NavItem } from "./SideNav.svelte";
 
     const { groups, ...panes }: { groups: NavGroup[]; [slot: string]: unknown } = $props();
@@ -16,11 +17,13 @@
 
     let active = $state(intro.id);
     let expanded = $state<string | null>(null);
+    let menuOpen = $state(false);
     const open = $derived(expanded ? [active, expanded] : [active]);
 
     function select(id: string) {
         active = id;
         expanded = null;
+        menuOpen = false;
     }
 
     function toggle(id: string) {
@@ -41,7 +44,11 @@
         if (id) toggle(id);
     }}
 >
-    <SideNav {groups} {intro} {pages} active={open} onselect={select} />
+    <header class="mobile-bar">
+        <span class="title">Jeremiah Soe</span>
+        <Button width="auto" active={menuOpen} onclick={() => (menuOpen = !menuOpen)}>Menu</Button>
+    </header>
+    <SideNav {groups} {intro} {pages} active={open} open={menuOpen} onselect={select} />
     <div class="pane">
         {#each open as id (id)}
             {@const Pane = panes[id] as Snippet | undefined}
@@ -50,7 +57,12 @@
     </div>
 </div>
 
-<style>
+<style lang="scss">
+    @use "../styles/textures" as *;
+
+    .mobile-bar {
+        display: none;
+    }
     .home {
         display: flex;
         gap: 16px;
@@ -69,6 +81,34 @@
         .home {
             flex-direction: column;
             align-items: stretch;
+            margin-top: 8px;
+            gap: 8px;
+        }
+        .mobile-bar {
+            @include text;
+            @include panel;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 8px;
+            z-index: 10;
+            box-sizing: border-box;
+            height: 44px;
+            padding: 0 6px 0 16px;
+            border-radius: $radius-pane;
+
+            .title {
+                font-weight: 800;
+            }
+            :global(.button) {
+                height: 30px;
+                padding: 0 14px;
+            }
+        }
+        .pane {
+            margin-top: 8px;
         }
     }
 </style>

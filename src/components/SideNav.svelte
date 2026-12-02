@@ -20,14 +20,16 @@
         intro: NavItem;
         pages?: NavItem[];
         active: string[];
+        // mobile
+        open?: boolean;
         // eslint-disable-next-line no-unused-vars 
         onselect: (id: string) => void;
     }
 
-    let { groups, intro, pages = [], active, onselect }: Props = $props();
+    let { groups, intro, pages = [], active, open = false, onselect }: Props = $props();
 </script>
 
-<aside class="side-nav">
+<aside class="side-nav" class:open>
     <nav aria-label="Homepage sections">
         <Button width="100%" class="side-nav-button intro" icon={intro.icon} active={active.includes(intro.id)} onclick={() => onselect(intro.id)}>
             {intro.label}
@@ -142,8 +144,13 @@
 
     @media (max-width: 720px) {
         .side-nav {
+            display: none;
             width: 100%;
             position: static;
+
+            &.open {
+                display: block;
+            }
         }
     }
 </style>
